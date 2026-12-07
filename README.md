@@ -60,7 +60,7 @@ On Fedora 44 or 45 (x86_64), download the binary RPM matching your Fedora releas
 sudo dnf install ./vpn-jumphost-[0-9]*.fc*.x86_64.rpm
 ```
 
-The RPM installs `/usr/bin/jumphost`, the systemd user unit, and `/usr/share/vpn-jumphost/config.example.toml`. See [docs/fedora.md](docs/fedora.md) for setup and building from source.
+The RPM installs `/usr/bin/jumphost`, the systemd user unit, and `/usr/share/vpn-jumphost/config.example.toml`. See [docs/fedora.md](docs/fedora.md) for setup, known Fedora `ocproxy` workarounds, and building from source.
 
 ### macOS
 prerequisites: install the required dependencies with Homebrew:
@@ -125,6 +125,8 @@ jumphost logs -f        # follow service logs
 `test-tunnel` issues SOCKS5 `CONNECT` probes through the routing proxy — configure `[probe].hosts` in your config file (see `docs/config.example.toml`) or pass `-H host[:port]`. Use it after start to confirm the tunnel actually routes traffic, not just that listeners are up.
 
 `logs` reads the systemd user journal when `vpn-jumphost.service` is installed or running, the `just start-detached` log at `${XDG_STATE_HOME:-$HOME/.local/state}/vpn-jumphost/jumphost.log`, or the macOS launchd log at `/tmp/vpn-jumphost.log`. Use `--source systemd|detached|launchd` to choose explicitly, or add `--auth`, `--mfa`, or `--errors` to filter the displayed lines.
+
+Your account must have a **VPN Tunnel** (Network Access) resource assigned on the F5 portal webtop. If authentication succeeds but `jumphost logs` repeatedly prints `Failed to find VPN profile parameters`, ask IT to enable BYOD VPN / Network Access for your account (or verify `vpn_url` in `~/.config/vpn-jumphost/config.toml`).
 
 ## Point your tools at the proxy:
 

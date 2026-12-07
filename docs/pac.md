@@ -46,8 +46,14 @@ Restart the browser after changing proxy settings.
 
 #### Linux
 
-- **GNOME:** **Settings → Network → Proxy → Automatic** → configuration URL.
+- **GNOME:** **Settings → Network → Proxy → Automatic** → configuration URL, or via `gsettings`:
+  ```bash
+  gsettings set org.gnome.system.proxy mode 'auto'
+  gsettings set org.gnome.system.proxy autoconfig-url 'http://127.0.0.1:8091/proxy.pac'
+  ```
 - **Firefox:** **Settings → Network Settings → Automatic proxy configuration URL** (if the desktop does not propagate system proxy).
+
+Restart the browser if it does not pick up the proxy change immediately. If internal hostnames (such as `*.int.vito.be` or `*.vito.local`) fail in the browser with `DNS_PROBE_FINISHED_NXDOMAIN` while `curl --proxy socks5h://127.0.0.1:1081 ...` succeeds, the browser is bypassing the PAC URL and resolving against public DNS.
 
 Do **not** set a **global** HTTP/SOCKS proxy to `127.0.0.1:1080` for all traffic; that would send everything through the jumphost. Use **automatic proxy configuration** with the PAC URL above.
 
