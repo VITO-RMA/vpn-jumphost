@@ -392,7 +392,7 @@ Ctrl-C (or `just stop`) sends SIGTERM to the `jumphost` process; the supervisor 
 
 ### Fedora RPM Packaging
 
-The release workflow builds and install-tests x86_64 RPMs on Fedora 44 and 45 and publishes the binary and source RPMs with tagged releases. `contrib/fedora/build-rpm.sh` takes the package version from `Cargo.toml` and vendors dependencies from `Cargo.lock` before invoking `rpmbuild`. The spec builds and tests offline and installs `/usr/bin/jumphost`, the systemd user unit, the example config under `/usr/share/vpn-jumphost/`, documentation, and Bash, Zsh, and Fish completions. DNF resolves OpenConnect, ocproxy, and Chromium from Fedora's repositories. Installation neither modifies the user's config nor enables the service; users configure and enable it explicitly. See [docs/fedora.md](docs/fedora.md) for details.
+The release workflow builds and install-tests x86_64 RPMs on Fedora 44 and 45 and publishes the binary and source RPMs with tagged releases. `contrib/fedora/build-rpm.sh` takes the package version from `Cargo.toml` and vendors dependencies from `Cargo.lock` before invoking `rpmbuild`. The spec builds and tests offline and installs `/usr/bin/jumphost`, the systemd user unit, the example config under `/usr/share/vpn-jumphost/`, documentation, and Bash, Zsh, and Fish completions. DNF resolves OpenConnect, ocproxy, and Chromium from Fedora's repositories; note that Fedora's current `ocproxy` RPM has an lwIP 2.x link-up bug requiring a local upstream `ocproxy` override until fixed upstream. Installation neither modifies the user's config nor enables the service; users configure and enable it explicitly. See [docs/fedora.md](docs/fedora.md) for details.
 
 ### Cookie Ingestion Flow
 
